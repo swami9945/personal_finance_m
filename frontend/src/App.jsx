@@ -1,211 +1,51 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import Sidebar from "./components/Sidebar";
-
-import Calculator from "./pages/Calculator";
-import SavingsGoals from "./pages/SavingsGoals";
-
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
 import Income from "./pages/Income";
 import Expenses from "./pages/Expenses";
 import Budget from "./pages/Budget";
 import Reports from "./pages/Reports";
+import Calculator from "./pages/Calculator";
+import Assistant from "./pages/Assistant";
+import SavingsGoals from "./pages/SavingsGoals";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-
+import MainLayout from "./components/MainLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
-
-
-function MainLayout({ children }) {
-  return (
-    <div className="main-layout">
-
-      <Sidebar />
-
-      <main className="main-content">
-        {children}
-      </main>
-
-    </div>
-  );
-}
-
 
 function App() {
   return (
     <BrowserRouter>
+      <Routes>
 
-      <div className="app">
+        {/* PUBLIC ROUTES */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        <Routes>
+        {/* PROTECTED ROUTES */}
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
 
-          {/* =========================
-              START
-          ========================= */}
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/transactions" element={<Transactions />} />
+            <Route path="/income" element={<Income />} />
+            <Route path="/expenses" element={<Expenses />} />
+            <Route path="/budget" element={<Budget />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/calculator" element={<Calculator />} />
+            <Route path="/assistant" element={<Assistant />} />
+            <Route path="/savings-goals" element={<SavingsGoals />} />
 
-          <Route
-            path="/"
-            element={
-              <Navigate
-                to="/login"
-                replace
-              />
-            }
-          />
+          </Route>
+        </Route>
 
+        {/* DEFAULT ROUTE */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
-          {/* =========================
-              AUTHENTICATION
-          ========================= */}
-
-          <Route
-            path="/login"
-            element={<Login />}
-          />
-
-          <Route
-            path="/register"
-            element={<Register />}
-          />
-
-
-          {/* =========================
-              DASHBOARD
-          ========================= */}
-
-          <Route
-            path="/dashboard"
-            element={
-              <MainLayout>
-                <Dashboard />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              TRANSACTIONS
-          ========================= */}
-
-          <Route
-            path="/transactions"
-            element={
-              <MainLayout>
-                <Transactions />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              INCOME
-          ========================= */}
-
-          <Route
-            path="/income"
-            element={
-              <MainLayout>
-                <Income />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              EXPENSES
-          ========================= */}
-
-          <Route
-            path="/expenses"
-            element={
-              <MainLayout>
-                <Expenses />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              BUDGET
-          ========================= */}
-
-          <Route
-            path="/budget"
-            element={
-              <MainLayout>
-                <Budget />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              REPORTS
-          ========================= */}
-
-          <Route
-            path="/reports"
-            element={
-              <MainLayout>
-                <Reports />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              CALCULATOR
-          ========================= */}
-
-          <Route
-            path="/calculator"
-            element={
-              <MainLayout>
-                <Calculator />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              SAVINGS GOALS
-          ========================= */}
-
-          <Route
-            path="/savings-goals"
-            element={
-              <MainLayout>
-                <SavingsGoals />
-              </MainLayout>
-            }
-          />
-
-
-          {/* =========================
-              UNKNOWN URL
-          ========================= */}
-
-          <Route
-            path="*"
-            element={
-              <Navigate
-                to="/login"
-                replace
-              />
-            }
-          />
-
-        </Routes>
-
-      </div>
-
+      </Routes>
     </BrowserRouter>
   );
 }

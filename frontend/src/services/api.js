@@ -7,86 +7,66 @@ export const api = {
   // =========================
 
   register: async (user) => {
-    const response = await fetch(
-      `${API_BASE_URL}/auth/register`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(user),
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
+    });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        data.message || "Registration failed"
-      );
+      throw new Error(data.message || "Registration failed");
     }
 
     return data;
   },
 
   login: async (user) => {
-    const response = await fetch(
-      `${API_BASE_URL}/auth/login`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(user),
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
+    });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        data.message || "Login failed"
-      );
+      throw new Error(data.message || "Login failed");
     }
 
     return data;
   },
-
 
   // =========================
   // TRANSACTIONS
   // =========================
 
   getTransactions: async () => {
-    const response = await fetch(
-      `${API_BASE_URL}/transactions`
-    );
+    const response = await fetch(`${API_BASE_URL}/transactions`);
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to fetch transactions"
-      );
+      throw new Error("Failed to fetch transactions");
     }
 
     return response.json();
   },
 
   createTransaction: async (transaction) => {
-    const response = await fetch(
-      `${API_BASE_URL}/transactions`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(transaction),
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/transactions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(transaction),
+    });
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to create transaction"
-      );
+      throw new Error("Failed to create transaction");
     }
 
     return response.json();
@@ -105,9 +85,7 @@ export const api = {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to update transaction"
-      );
+      throw new Error("Failed to update transaction");
     }
 
     return response.json();
@@ -122,73 +100,69 @@ export const api = {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to delete transaction"
-      );
+      throw new Error("Failed to delete transaction");
     }
 
     return true;
   },
 
+  // =========================
+  // EXPENSES
+  // =========================
+
+  getExpenses: async () => {
+    const response = await fetch(`${API_BASE_URL}/expenses`);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch expenses");
+    }
+
+    return response.json();
+  },
 
   // =========================
   // DASHBOARD
   // =========================
 
   getDashboard: async () => {
-    const response = await fetch(
-      `${API_BASE_URL}/dashboard`
-    );
+    const response = await fetch(`${API_BASE_URL}/dashboard`);
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to fetch dashboard"
-      );
+      throw new Error("Failed to fetch dashboard");
     }
 
     return response.json();
   },
-
 
   // =========================
   // BUDGET
   // =========================
 
   getBudget: async () => {
-    const response = await fetch(
-      `${API_BASE_URL}/budgets`
-    );
+    const response = await fetch(`${API_BASE_URL}/budgets`);
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to fetch budget"
-      );
+      throw new Error("Failed to fetch budget");
     }
 
     return response.json();
   },
 
   createBudget: async (budget) => {
-    const response = await fetch(
-      `${API_BASE_URL}/budgets`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(budget),
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/budgets`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(budget),
+    });
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to create budget"
-      );
+      throw new Error("Failed to create budget");
     }
 
     return response.json();
   },
-
 
   // =========================
   // SAVINGS GOALS
@@ -200,14 +174,11 @@ export const api = {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to fetch savings goals"
-      );
+      throw new Error("Failed to fetch savings goals");
     }
 
     return response.json();
   },
-
 
   // =========================
   // AVAILABLE MONEY
@@ -222,14 +193,12 @@ export const api = {
 
     if (!response.ok) {
       throw new Error(
-        data.message ||
-        "Failed to fetch available money"
+        data.message || "Failed to fetch available money"
       );
     }
 
     return data;
   },
-
 
   // =========================
   // CREATE SAVINGS GOAL
@@ -251,24 +220,18 @@ export const api = {
 
     if (!response.ok) {
       throw new Error(
-        data.message ||
-        "Failed to create savings goal"
+        data.message || "Failed to create savings goal"
       );
     }
 
     return data;
   },
 
-
   // =========================
   // ADD MONEY TO SAVINGS GOAL
   // =========================
 
-  addMoneyToSavingsGoal: async (
-    id,
-    amount
-  ) => {
-
+  addMoneyToSavingsGoal: async (id, amount) => {
     const response = await fetch(
       `${API_BASE_URL}/savings-goals/${id}/add-money`,
       {
@@ -286,21 +249,18 @@ export const api = {
 
     if (!response.ok) {
       throw new Error(
-        data.message ||
-        "Failed to add money to savings goal"
+        data.message || "Failed to add money to savings goal"
       );
     }
 
     return data;
   },
 
-
   // =========================
   // DELETE SAVINGS GOAL
   // =========================
 
   deleteSavingsGoal: async (id) => {
-
     const response = await fetch(
       `${API_BASE_URL}/savings-goals/${id}`,
       {
@@ -309,9 +269,7 @@ export const api = {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Failed to delete savings goal"
-      );
+      throw new Error("Failed to delete savings goal");
     }
 
     return true;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import StatCard from "../components/StatCard";
 import TransactionTable from "../components/TransactionTable";
+import Assistant from "./Assistant";
 import { api } from "../services/api";
 
 import {
@@ -41,8 +42,17 @@ function Dashboard() {
           api.getTransactions(),
         ]);
 
-      setDashboard(dashboardData);
-      setTransactions(transactionData);
+      setDashboard(
+        dashboardData || {
+          totalIncome: 0,
+          totalExpenses: 0,
+          totalSavings: 0,
+          budget: 0,
+        }
+      );
+      setTransactions(
+        Array.isArray(transactionData) ? transactionData : []
+      );
     } catch (error) {
       console.error("Dashboard error:", error);
 
@@ -81,13 +91,16 @@ function Dashboard() {
     },
   ];
 
-  // Category-wise expense data
+  // =========================
+  // CATEGORY-WISE EXPENSE DATA
+  // =========================
+
   const categoryTotals = {};
 
-  transactions
+  (Array.isArray(transactions) ? transactions : [])
     .filter(
       (transaction) =>
-        transaction.type === "EXPENSE"
+        transaction && transaction.type === "EXPENSE"
     )
     .forEach((transaction) => {
       const category =
@@ -107,16 +120,28 @@ function Dashboard() {
 
   return (
     <>
+      {/* =========================
+          HEADER
+      ========================= */}
+
       <Header
         title="Dashboard"
         subtitle="Overview of your personal finances"
       />
+
+      {/* =========================
+          LOADING
+      ========================= */}
 
       {loading && (
         <div className="loading">
           Loading financial data...
         </div>
       )}
+
+      {/* =========================
+          ERROR
+      ========================= */}
 
       {error && (
         <div className="error-message">
@@ -164,13 +189,17 @@ function Dashboard() {
 
       <div className="dashboard-charts">
 
-        {/* Income / Expense / Savings */}
+        {/* =========================
+            INCOME / EXPENSE / SAVINGS
+        ========================= */}
 
         <section className="content-card chart-card">
           <div className="section-header">
             <div>
               <h2>Financial Overview</h2>
-              <p>Compare your income, expenses and savings</p>
+              <p>
+                Compare your income, expenses and savings
+              </p>
             </div>
           </div>
 
@@ -182,7 +211,9 @@ function Dashboard() {
               <BarChart
                 data={incomeExpenseData}
               >
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                />
 
                 <XAxis dataKey="name" />
 
@@ -200,26 +231,37 @@ function Dashboard() {
                   dataKey="amount"
                   name="Amount"
                   fill="#4f46e5"
-                  radius={[6, 6, 0, 0]}
+                  radius={[
+                    6,
+                    6,
+                    0,
+                    0,
+                  ]}
                 />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        {/* Expense Categories */}
+        {/* =========================
+            EXPENSE BY CATEGORY
+        ========================= */}
 
         <section className="content-card chart-card">
           <div className="section-header">
             <div>
               <h2>Expense by Category</h2>
-              <p>See where your money is being spent</p>
+              <p>
+                See where your money is being spent
+              </p>
             </div>
           </div>
 
           {expenseCategoryData.length === 0 ? (
             <div className="empty-state">
-              <div className="empty-icon">◉</div>
+              <div className="empty-icon">
+                ◉
+              </div>
 
               <h3>No expense data</h3>
 
@@ -257,8 +299,7 @@ function Dashboard() {
                               "#8b5cf6",
                               "#06b6d4",
                             ][
-                              index %
-                                6
+                              index % 6
                             ]
                           }
                         />
@@ -278,7 +319,6 @@ function Dashboard() {
             </div>
           )}
         </section>
-
       </div>
 
       {/* =========================
@@ -289,7 +329,9 @@ function Dashboard() {
         <div className="section-header">
           <div>
             <h2>Recent Transactions</h2>
-            <p>Your latest financial activity</p>
+            <p>
+              Your latest financial activity
+            </p>
           </div>
 
           <button
@@ -307,6 +349,12 @@ function Dashboard() {
           transactions={transactions.slice(0, 5)}
         />
       </section>
+
+      {/* =========================
+          AI FINANCIAL ASSISTANT
+      ========================= */}
+
+      <Assistant />
     </>
   );
 }

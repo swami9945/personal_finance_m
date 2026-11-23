@@ -1,0 +1,2 @@
+### Delete Transaction
+DELETE http://localhost:8081/api/transactions/3

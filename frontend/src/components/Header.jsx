@@ -4,56 +4,29 @@ function Header({ title, subtitle }) {
   return (
     <header className="header">
 
-      {/* =========================
-          PAGE TITLE
-      ========================= */}
-
+      {/* PAGE TITLE */}
       <div className="header-title">
-
         <h1>{title}</h1>
 
         {subtitle && (
           <p>{subtitle}</p>
         )}
-
       </div>
 
-
-      {/* =========================
-          HEADER ACTIONS
-      ========================= */}
-
+      {/* HEADER ACTIONS */}
       <div className="header-actions">
 
+        {/* AI ASSISTANT */}
         <Link
-          to="/login"
-          className="header-login"
+          to="/assistant"
+          className="ai-assistant-button"
         >
-          Login
+          🤖 AI Assistant
         </Link>
 
-        <Link
-          to="/register"
-          className="header-signup"
-        >
-          Sign Up
-        </Link>
+      
 
-        <button
-          className="icon-button"
-          type="button"
-          title="Search"
-        >
-          ⌕
-        </button>
-
-        <button
-          className="icon-button"
-          type="button"
-          title="Notifications"
-        >
-          🔔
-        </button>
+       
 
       </div>
 
